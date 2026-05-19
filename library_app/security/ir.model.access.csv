@@ -1,0 +1,14 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_book_student,book.student,model_library_app_book,library_group_student,1,0,0,0
+access_book_librarian,book.librarian,model_library_app_book,library_group_librarian,1,1,1,1
+access_author_student,author.student,model_library_app_author,library_group_student,1,0,0,0
+access_author_librarian,author.librarian,model_library_app_author,library_group_librarian,1,1,1,1
+access_student_student,student.student,model_library_app_student,library_group_student,1,0,0,0
+access_student_librarian,student.librarian,model_library_app_student,library_group_librarian,1,1,1,1
+access_checkout_student,checkout.student,model_library_app_checkout,library_group_student,1,0,0,0
+access_checkout_librarian,checkout.librarian,model_library_app_checkout,library_group_librarian,1,1,1,1
+access_librarian_librarian,librarian.librarian,model_library_app_librarian,library_group_librarian,1,0,0,0
+access_librarian_admin,librarian.admin,model_library_app_librarian,library_group_admin,1,1,1,1
+
+access_wizard_librarian,wizard.librarian,model_library_checkout_wizard,library_group_librarian,1,1,1,1
+access_wizard_admin,wizard.admin,model_library_checkout_wizard,library_group_admin,1,1,1,1

@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- ══════════════════════════════════════════
+         LIBRARIAN  –  List View
+    ══════════════════════════════════════════ -->
+    <record id="view_library_librarian_list" model="ir.ui.view">
+        <field name="name">library.librarian.list</field>
+        <field name="model">library_app.librarian</field>
+        <field name="arch" type="xml">
+            <list string="Librarians">
+                <field name="image" widget="image" optional="show" width="38"/>
+                <field name="name"/>
+                <field name="employee_id" optional="show"/>
+                <field name="email" optional="show"/>
+                <field name="phone" optional="show"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- ══════════════════════════════════════════
+         LIBRARIAN  –  Form View
+    ══════════════════════════════════════════ -->
+    <record id="view_library_librarian_form" model="ir.ui.view">
+        <field name="name">library.librarian.form</field>
+        <field name="model">library_app.librarian</field>
+        <field name="arch" type="xml">
+            <form string="Librarian">
+                <sheet>
+                    <field name="image" widget="image" class="oe_avatar"
+                           options="{'preview_image': 'image'}"/>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" placeholder="Librarian Name..."/>
+                        </h1>
+                        <h4 class="text-muted">
+                            <field name="employee_id" placeholder="Employee ID"/>
+                        </h4>
+                    </div>
+                    <group>
+                        <group string="Contact Info">
+                            <field name="email"/>
+                            <field name="phone"/>
+                        </group>
+                        <group string="Settings">
+                            <field name="user_id"/> <field name="active" widget="boolean_toggle"/>
+                        </group>
+                    </group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <!-- ══════════════════════════════════════════
+         LIBRARIAN  –  Window Action
+    ══════════════════════════════════════════ -->
+    <record id="action_library_librarian" model="ir.actions.act_window">
+        <field name="name">Librarians</field>
+        <field name="res_model">library_app.librarian</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Add your first librarian!
+            </p>
+        </field>
+    </record>
+    
+
+</odoo>

@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_report_checkout" model="ir.actions.report">
+        <field name="name">Checkout Receipt</field>
+        <field name="model">library_app.checkout</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">library_app.report_checkout_template</field>
+        <field name="report_file">library_app.report_checkout_template</field>
+        <field name="print_report_name">'Borrowing Slip - %s' % (object.name)</field>
+        <field name="binding_model_id" ref="model_library_app_checkout"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <template id="report_checkout_template">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <div class="text-center mb-4">
+                            <h2><strong>Library Borrowing Slip</strong></h2>
+                            <h4 class="text-muted"><span t-field="o.name"/></h4>
+                        </div>
+
+                        <div class="row mt-5">
+                            <div class="col-6">
+                                <strong>Student Information:</strong>
+                                <p class="mt-2">
+                                    Name: <span t-field="o.student_id.name"/><br/>
+                                    Student ID: <span t-field="o.student_id.student_id"/><br/>
+                                    Email: <span t-field="o.student_id.email"/>
+                                </p>
+                            </div>
+                            <div class="col-6">
+                                <strong>Transaction Details:</strong>
+                                <p class="mt-2">
+                                    Status: <span t-field="o.state"/><br/>
+                                    Assisted by: <span t-field="o.librarian_id.name"/>
+                                </p>
+                            </div>
+                        </div>
+
+                        <br/>
+
+                        <table class="table table-sm table-bordered mt-4">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Book Title</th>
+                                    <th>Author</th>
+                                    <th>Checkout Date</th>
+                                    <th>Due Date</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><span t-field="o.book_id.name"/></td>
+                                    <td><span t-field="o.book_id.author.name"/></td>
+                                    <td><span t-field="o.checkout_date" t-options='{"widget": "date"}'/></td>
+                                    <td><strong><span t-field="o.due_date" t-options='{"widget": "date"}'/></strong></td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                        <div class="row mt-5">
+                            <div class="col-12 text-center">
+                                <p class="text-muted" style="font-size: 12px;">
+                                    <em>Please return the book on or before the due date to avoid penalties.<br/>
+                                    Thank you for using the Library!</em>
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

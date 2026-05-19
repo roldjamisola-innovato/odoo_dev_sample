@@ -1,0 +1,35 @@
+<odoo>
+        <!-- ══════════════════════════════════════════
+         ROOT MENU  (defined here, used by all menus)
+    ══════════════════════════════════════════ -->
+    <menuitem id="menu_library_root" name="Library" sequence="10"
+              web_icon="library_app,static/description/icon.png"/>
+
+    <menuitem id="menu_library_book" name="Books"
+              parent="menu_library_root"
+              action="action_library_book"
+              sequence="10"/>
+
+    <menuitem id="menu_library_author" name="Authors"
+              parent="menu_library_root"
+              action="action_library_author"
+              sequence="20"/>
+
+    <menuitem id="menu_library_checkout" name="Checkouts"
+              parent="menu_library_root"
+              action="action_library_checkout"
+              sequence="25"/>
+    
+    <menuitem id="menu_library_student" name="Students"
+              parent="menu_library_root"
+              action="action_library_student"
+              sequence="30"/>
+
+    <menuitem id="menu_library_config" name="Configuration"
+              parent="menu_library_root"
+              sequence="99"/>
+        <menuitem id="menu_library_librarian" name="Librarians"
+                parent="menu_library_config"
+                action="action_library_librarian"
+                sequence="10"/>
+</odoo>

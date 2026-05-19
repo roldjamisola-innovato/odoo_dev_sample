@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_library_checkout_wizard_form" model="ir.ui.view">
+        <field name="name">library.checkout.wizard.form</field>
+        <field name="model">library.checkout.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Quick Checkout">
+                <group>
+                    <group>
+                        <field name="student_id" options="{'no_create': True}"/>
+                        <field name="book_id" readonly="1"/> </group>
+                    <group>
+                        <field name="checkout_date"/>
+                        <field name="due_date"/>
+                    </group>
+                </group>
+                <footer>
+                    <button name="action_confirm_checkout" string="Confirm Checkout" type="object" class="btn-primary"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_library_checkout_wizard" model="ir.actions.act_window">
+        <field name="name">Quick Checkout</field>
+        <field name="res_model">library.checkout.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field> <field name="binding_model_id" ref="model_library_app_book"/>
+        <field name="binding_view_types">form,list</field>
+    </record>
+</odoo>

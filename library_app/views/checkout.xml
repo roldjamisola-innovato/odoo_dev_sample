@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- ══════════════════════════════════════════
+         SEQUENCE  –  for Checkout Reference
+    ══════════════════════════════════════════ -->
+    <record id="seq_library_checkout" model="ir.sequence">
+        <field name="name">Library Checkout</field>
+        <field name="code">library_app.checkout</field>
+        <field name="prefix">CHK/%(year)s/</field>
+        <field name="padding">4</field>
+        <field name="number_next">1</field>
+        <field name="number_increment">1</field>
+    </record>
+
+    <!-- ══════════════════════════════════════════
+         CHECKOUT  –  List View
+    ══════════════════════════════════════════ -->
+    <record id="view_library_checkout_list" model="ir.ui.view">
+        <field name="name">library.checkout.list</field>
+        <field name="model">library_app.checkout</field>
+        <field name="arch" type="xml">
+            <list string="Checkouts"
+                  decoration-info="state == 'draft'"
+                  decoration-warning="state == 'active'"
+                  decoration-success="state == 'returned'"
+                  decoration-danger="state == 'overdue'">
+                <field name="name" string="Reference"/>
+                <field name="student_id"/>
+                <field name="book_id"/>
+                <field name="checkout_date"/>
+                <field name="due_date"/>
+                <field name="return_date" optional="show"/>
+                <field name="librarian_id" optional="hide"/>
+                <field name="state" widget="badge"
+                       decoration-info="state == 'draft'"
+                       decoration-warning="state == 'active'"
+                       decoration-success="state == 'returned'"
+                       decoration-danger="state == 'overdue'"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- ══════════════════════════════════════════
+         CHECKOUT  –  Form View
+    ══════════════════════════════════════════ -->
+    <record id="view_library_checkout_form" model="ir.ui.view">
+        <field name="name">library.checkout.form</field>
+        <field name="model">library_app.checkout</field>
+        <field name="arch" type="xml">
+            <form string="Book Checkout">
+                <header>
+                    <!-- Draft → Active -->
+                    <button name="action_confirm" string="Confirm Checkout"
+                            type="object" class="btn-primary"
+                            invisible="state != 'draft'"/>
+                    <!-- Active → Returned -->
+                    <button name="action_return" string="Return Book"
+                            type="object" class="btn-success"
+                            invisible="state not in ['active','overdue']"/>
+                    <!-- Active → Overdue -->
+                    <button name="action_mark_overdue" string="Mark Overdue"
+                            type="object" class="btn-warning"
+                            invisible="state != 'active'"/>
+                    <!-- Active/Overdue → Draft -->
+                    <button name="action_reset_draft" string="Reset to Draft"
+                            type="object"
+                            invisible="state not in ['active','overdue']"/>
+                    <field name="state" widget="statusbar"
+                           statusbar_visible="draft,active,returned"/>
+                </header>
+                <sheet>
+                    <widget name="web_ribbon" title="Overdue" bg_color="bg-danger"
+                            invisible="state != 'overdue'"/>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" readonly="1"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group string="Borrowing Details">
+                            <field name="student_id"/>
+                            <field name="book_id"
+                                   domain="[('state','=','available')]"/>
+                            <field name="librarian_id"/>
+                        </group>
+                        <group string="Dates">
+                            <field name="checkout_date"/>
+                            <field name="due_date"/>
+                            <field name="return_date"
+                                   invisible="state not in ['returned']"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Notes" name="notes">
+                            <field name="notes" placeholder="Add any internal notes here..."/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <!-- ══════════════════════════════════════════
+         CHECKOUT  –  Search View
+    ══════════════════════════════════════════ -->
+    <record id="view_library_checkout_search" model="ir.ui.view">
+        <field name="name">library.checkout.search</field>
+        <field name="model">library_app.checkout</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name" string="Reference"/>
+                <field name="student_id"/>
+                <field name="book_id"/>
+                <filter string="Draft"    name="filter_draft"
+                        domain="[('state','=','draft')]"/>
+                <filter string="Active"   name="filter_active"
+                        domain="[('state','=','active')]"/>
+                <filter string="Overdue"  name="filter_overdue"
+                        domain="[('state','=','overdue')]"/>
+                <filter string="Returned" name="filter_returned"
+                        domain="[('state','=','returned')]"/>
+                <group>
+                    <filter string="Student"  name="group_student"
+                            context="{'group_by': 'student_id'}"/>
+                    <filter string="Book"     name="group_book"
+                            context="{'group_by': 'book_id'}"/>
+                    <filter string="Status"   name="group_state"
+                            context="{'group_by': 'state'}"/>
+                    <filter string="Checkout Date" name="group_checkout_date"
+                            context="{'group_by': 'checkout_date:month'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- ══════════════════════════════════════════
+         CHECKOUT  –  Window Action
+    ══════════════════════════════════════════ -->
+    <record id="action_library_checkout" model="ir.actions.act_window">
+        <field name="name">Checkouts</field>
+        <field name="res_model">library_app.checkout</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_library_checkout_search"/>
+        <field name="context">{'search_default_filter_active': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Record your first book checkout!
+            </p>
+        </field>
+    </record>
+
+    
+</odoo>
